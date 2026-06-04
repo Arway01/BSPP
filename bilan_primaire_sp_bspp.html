@@ -1,0 +1,1031 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rouge: #C0392B; --rouge-dark: #922B21; --rouge-light: #E74C3C;
+    --bg: #0d0f12; --bg2: #151820; --bg3: #1c2030;
+    --border: rgba(192,57,43,0.35); --border2: rgba(255,255,255,0.08);
+    --text: #e8eaf0; --text2: #8b92a8; --text3: #5a6070;
+    --green: #27AE60; --orange: #E67E22; --yellow: #F1C40F;
+    --blue: #2980B9; --teal: #1ABC9C;
+    --font: 'Share Tech Mono', monospace;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap');
+  body, .wrap { background: transparent; }
+  .wrap {
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+  .header {
+    background: var(--bg2);
+    border-bottom: 2px solid var(--rouge);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-logo {
+    width: 44px; height: 44px;
+    background: var(--rouge);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #fff;
+    font-family: var(--font);
+    flex-shrink: 0;
+  }
+  .header-title { flex: 1; }
+  .header-title h1 { font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #fff; text-transform: uppercase; }
+  .header-title p { font-size: 12px; color: var(--text2); letter-spacing: 1px; font-family: var(--font); }
+  .header-status {
+    font-family: var(--font);
+    font-size: 11px;
+    color: var(--teal);
+    text-align: right;
+  }
+  .header-status span { display: block; }
+  .header-status .dot { color: var(--green); }
+  .tabs {
+    display: flex;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border2);
+    padding: 0 16px;
+    gap: 2px;
+  }
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--text2);
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--rouge-light); border-bottom-color: var(--rouge-light); }
+  .content { padding: 16px; }
+  .section {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--bg3);
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .section-num {
+    width: 22px; height: 22px;
+    background: var(--rouge);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    font-family: var(--font);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .section-body { padding: 14px; }
+  .row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .field { flex: 1; min-width: 120px; }
+  .field-sm { flex: 0 0 100px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 7px 10px;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--rouge);
+    background: rgba(192,57,43,0.05);
+  }
+  .field select option { background: #1c2030; }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-toggle {
+    padding: 6px 12px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    background: var(--bg3);
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .btn-toggle:hover { border-color: var(--rouge); color: var(--text); }
+  .btn-toggle.sel-ok { background: rgba(39,174,96,0.18); border-color: var(--green); color: var(--green); }
+  .btn-toggle.sel-warning { background: rgba(230,126,34,0.18); border-color: var(--orange); color: var(--orange); }
+  .btn-toggle.sel-danger { background: rgba(192,57,43,0.25); border-color: var(--rouge-light); color: var(--rouge-light); }
+  .btn-toggle.sel-na { background: rgba(255,255,255,0.05); border-color: var(--text3); color: var(--text3); }
+  .vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+  }
+  .vital-card {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 5px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .vital-card .vl { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; font-weight: 600; }
+  .vital-card .vv { font-size: 22px; font-weight: 700; font-family: var(--font); color: var(--text); }
+  .vital-card .vu { font-size: 11px; color: var(--text3); }
+  .vital-card input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 20px;
+    font-weight: 700;
+    width: 100%;
+    text-align: center;
+    outline: none;
+    padding: 2px 0;
+  }
+  .vital-card input:focus { border-bottom-color: var(--rouge); }
+  .score-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px;
+    background: var(--bg3);
+    border-radius: 5px;
+    border: 1px solid var(--border2);
+    margin-bottom: 8px;
+  }
+  .score-num {
+    font-size: 36px;
+    font-weight: 700;
+    font-family: var(--font);
+  }
+  .score-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .score-detail { font-size: 13px; color: var(--text2); }
+  .glasgow-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .glasgow-row label { flex: 0 0 180px; font-size: 12px; color: var(--text2); letter-spacing: 0.5px; }
+  .glasgow-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--rouge);
+  }
+  .glasgow-row span { flex: 0 0 20px; text-align: right; font-family: var(--font); font-size: 14px; color: var(--text); font-weight: 700; }
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tag-green { background: rgba(39,174,96,0.15); color: var(--green); border: 1px solid rgba(39,174,96,0.3); }
+  .tag-orange { background: rgba(230,126,34,0.15); color: var(--orange); border: 1px solid rgba(230,126,34,0.3); }
+  .tag-red { background: rgba(192,57,43,0.2); color: var(--rouge-light); border: 1px solid rgba(192,57,43,0.4); }
+  .tag-blue { background: rgba(41,128,185,0.15); color: #5dade2; border: 1px solid rgba(41,128,185,0.3); }
+  .sep { border: none; border-top: 1px solid var(--border2); margin: 10px 0; }
+  .bilan-output {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 14px;
+    font-family: var(--font);
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-wrap;
+    min-height: 200px;
+  }
+  .bilan-output .line-cat { color: var(--rouge-light); font-weight: 700; }
+  .bilan-output .line-val { color: var(--teal); }
+  .bilan-output .line-warn { color: var(--orange); }
+  .action-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-action {
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid;
+  }
+  .btn-primary {
+    background: var(--rouge);
+    border-color: var(--rouge);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--rouge-light); border-color: var(--rouge-light); }
+  .btn-secondary {
+    background: transparent;
+    border-color: var(--border2);
+    color: var(--text2);
+  }
+  .btn-secondary:hover { border-color: var(--rouge); color: var(--text); }
+  .btn-green {
+    background: rgba(39,174,96,0.15);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .btn-green:hover { background: rgba(39,174,96,0.25); }
+  .page { display: none; }
+  .page.active { display: block; }
+  .checkbox-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cb-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    background: var(--bg3);
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .cb-item:hover { border-color: var(--rouge); color: var(--text); }
+  .cb-item.checked { background: rgba(192,57,43,0.15); border-color: var(--rouge); color: var(--rouge-light); }
+  .cb-item input { display: none; }
+  .alert {
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .alert.show { display: block; }
+  .alert-red { background: rgba(192,57,43,0.15); border: 1px solid var(--rouge); color: var(--rouge-light); }
+  .alert-green { background: rgba(39,174,96,0.12); border: 1px solid var(--green); color: var(--green); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } .row { flex-direction: column; } }
+  .label-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: auto;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <div class="header-logo">SP</div>
+    <div class="header-title">
+      <h1>Brigade de Sapeurs-Pompiers de Paris</h1>
+      <p>// SYSTÈME DE BILAN PRIMAIRE · SECOURS À PERSONNE</p>
+    </div>
+    <div class="header-status">
+      <span class="dot">● SYSTÈME OPÉRATIONNEL</span>
+      <span id="clock"></span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('identification')">Identification</button>
+    <button class="tab" onclick="switchTab('bilan')">Bilan primaire</button>
+    <button class="tab" onclick="switchTab('constantes')">Constantes</button>
+    <button class="tab" onclick="switchTab('glasgow')">Glasgow</button>
+    <button class="tab" onclick="switchTab('geste')">Gestes</button>
+    <button class="tab" onclick="switchTab('compte-rendu')">Compte-rendu</button>
+  </div>
+
+  <div class="content">
+
+    <!-- PAGE: IDENTIFICATION -->
+    <div class="page active" id="tab-identification">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <span class="section-title">Identité & Contexte</span>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Nom / Prénom</label>
+              <input type="text" id="nom" placeholder="Dupont Jean" />
+            </div>
+            <div class="field field-sm">
+              <label>Âge</label>
+              <input type="number" id="age" placeholder="35" min="0" max="120" />
+            </div>
+            <div class="field field-sm">
+              <label>Sexe</label>
+              <select id="sexe">
+                <option value="">—</option>
+                <option>Masculin</option>
+                <option>Féminin</option>
+                <option>Indéterminé</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field field-sm">
+              <label>Heure bilan</label>
+              <input type="time" id="heure" />
+            </div>
+            <div class="field">
+              <label>Numéro d'intervention</label>
+              <input type="text" id="num_inter" placeholder="2024-XXXXX" />
+            </div>
+            <div class="field">
+              <label>Engin / Équipage</label>
+              <input type="text" id="engin" placeholder="VSAV 01-01" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Motif de départ</label>
+              <select id="motif">
+                <option value="">Sélectionner...</option>
+                <option>Malaise / Perte de connaissance</option>
+                <option>Traumatisme / Chute</option>
+                <option>Douleur thoracique</option>
+                <option>Détresse respiratoire</option>
+                <option>Arrêt cardio-respiratoire</option>
+                <option>Hémorragie</option>
+                <option>Brûlure</option>
+                <option>Intoxication</option>
+                <option>Accident de la voie publique</option>
+                <option>Pathologie neurologique</option>
+                <option>Douleur abdominale</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Adresse intervention</label>
+              <input type="text" id="adresse" placeholder="1 Place de la République, Paris" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <span class="section-title">Antécédents & Traitements</span>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Antécédents médicaux</label>
+              <input type="text" id="atcd" placeholder="HTA, diabète T2, cardiopathie..." />
+            </div>
+            <div class="field">
+              <label>Traitements en cours</label>
+              <input type="text" id="traitements" placeholder="Metformine, Biso..." />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Allergies</label>
+              <input type="text" id="allergies" placeholder="Pénicilline, AINS..." />
+            </div>
+            <div class="field">
+              <label>Médecin traitant</label>
+              <input type="text" id="medecin" placeholder="Dr Martin" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: BILAN PRIMAIRE -->
+    <div class="page" id="tab-bilan">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">A</div>
+          <span class="section-title">Conscience (AVPU)</span>
+        </div>
+        <div class="section-body">
+          <div class="btn-group" id="avpu">
+            <button class="btn-toggle" onclick="select1('avpu','A - Éveillé','ok',this)">A — Éveillé</button>
+            <button class="btn-toggle" onclick="select1('avpu','V - Réactif voix','warning',this)">V — Réactif voix</button>
+            <button class="btn-toggle" onclick="select1('avpu','P - Réactif douleur','danger',this)">P — Réactif douleur</button>
+            <button class="btn-toggle" onclick="select1('avpu','U - Inconscient','danger',this)">U — Inconscient</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">B</div>
+          <span class="section-title">Ventilation</span>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Présence</label>
+              <div class="btn-group" id="venti_pres">
+                <button class="btn-toggle" onclick="select1('venti_pres','Présente','ok',this)">Présente</button>
+                <button class="btn-toggle" onclick="select1('venti_pres','Absente — ARRÊT','danger',this)">Absente — ARRÊT</button>
+                <button class="btn-toggle" onclick="select1('venti_pres','Agonique','danger',this)">Agonique</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Qualité</label>
+              <div class="btn-group" id="venti_qual">
+                <button class="btn-toggle" onclick="select1('venti_qual','Normale','ok',this)">Normale</button>
+                <button class="btn-toggle" onclick="select1('venti_qual','Rapide (tachypnée)','warning',this)">Tachypnée</button>
+                <button class="btn-toggle" onclick="select1('venti_qual','Lente (bradypnée)','warning',this)">Bradypnée</button>
+                <button class="btn-toggle" onclick="select1('venti_qual','Dyspnée','warning',this)">Dyspnée</button>
+                <button class="btn-toggle" onclick="select1('venti_qual','Sibilants','danger',this)">Sibilants</button>
+                <button class="btn-toggle" onclick="select1('venti_qual','Crépitants','danger',this)">Crépitants</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Travail respi</label>
+              <div class="btn-group" id="venti_trav">
+                <button class="btn-toggle" onclick="select1('venti_trav','Normal','ok',this)">Normal</button>
+                <button class="btn-toggle" onclick="select1('venti_trav','Tirage sus-sternal','warning',this)">Tirage sus-sternal</button>
+                <button class="btn-toggle" onclick="select1('venti_trav','Balancement thoraco-abdominal','danger',this)">Balancement T/A</button>
+                <button class="btn-toggle" onclick="select1('venti_trav','Cyanose','danger',this)">Cyanose</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">C</div>
+          <span class="section-title">Circulation / Hémodynamique</span>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Pouls</label>
+              <div class="btn-group" id="pouls">
+                <button class="btn-toggle" onclick="select1('pouls','Présent régulier','ok',this)">Présent régulier</button>
+                <button class="btn-toggle" onclick="select1('pouls','Présent irrégulier','warning',this)">Irrégulier</button>
+                <button class="btn-toggle" onclick="select1('pouls','Tachycardie','warning',this)">Tachycardie</button>
+                <button class="btn-toggle" onclick="select1('pouls','Bradycardie','warning',this)">Bradycardie</button>
+                <button class="btn-toggle" onclick="select1('pouls','Absent — ACR','danger',this)">Absent — ACR</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Peau / Coloration</label>
+              <div class="btn-group" id="peau">
+                <button class="btn-toggle" onclick="select1('peau','Normale','ok',this)">Normale</button>
+                <button class="btn-toggle" onclick="select1('peau','Pâle','warning',this)">Pâle</button>
+                <button class="btn-toggle" onclick="select1('peau','Cyanosée','danger',this)">Cyanosée</button>
+                <button class="btn-toggle" onclick="select1('peau','Marbrée','danger',this)">Marbrée</button>
+                <button class="btn-toggle" onclick="select1('peau','Sueurs froides','warning',this)">Sueurs froides</button>
+                <button class="btn-toggle" onclick="select1('peau','Ictérique','warning',this)">Ictérique</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Hémorragie extériorisée</label>
+              <div class="btn-group" id="hemor">
+                <button class="btn-toggle" onclick="select1('hemor','Absente','ok',this)">Absente</button>
+                <button class="btn-toggle" onclick="select1('hemor','Mineure','warning',this)">Mineure</button>
+                <button class="btn-toggle" onclick="select1('hemor','Grave / Cataclysmique','danger',this)">Grave / Cataclysmique</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">D</div>
+          <span class="section-title">Déficit neurologique</span>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>FAST (AVC)</label>
+              <div class="btn-group" id="fast">
+                <button class="btn-toggle" onclick="select1('fast','FAST négatif','ok',this)">FAST négatif</button>
+                <button class="btn-toggle" onclick="select1('fast','Facial asymétrique','danger',this)">F — Facial</button>
+                <button class="btn-toggle" onclick="select1('fast','Bras déficitaire','danger',this)">A — Bras</button>
+                <button class="btn-toggle" onclick="select1('fast','Trouble langage','danger',this)">S — Speech</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Pupilles</label>
+              <div class="btn-group" id="pupilles">
+                <button class="btn-toggle" onclick="select1('pupilles','Isocores réactives','ok',this)">Isocores réactives</button>
+                <button class="btn-toggle" onclick="select1('pupilles','Myosis bilatéral','warning',this)">Myosis</button>
+                <button class="btn-toggle" onclick="select1('pupilles','Mydriase bilatérale','danger',this)">Mydriase</button>
+                <button class="btn-toggle" onclick="select1('pupilles','Anisocorie','danger',this)">Anisocorie</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">E</div>
+          <span class="section-title">Exposition / Lésions</span>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Lésions visibles</label>
+              <div class="checkbox-group" id="lesions">
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Plaie</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Fracture ouverte</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Fracture fermée</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Brûlure</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Contusion</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Traumatisme crânien</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Traumatisme rachis</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Traumatisme abdominal</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Déformation membre</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Absence de lésion</label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Description / Localisation</label>
+              <textarea id="lesion_desc" placeholder="Ex : plaie frontale droite 3cm, saignement modéré..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: CONSTANTES -->
+    <div class="page" id="tab-constantes">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">∑</div>
+          <span class="section-title">Paramètres vitaux</span>
+        </div>
+        <div class="section-body">
+          <div class="vitals-grid">
+            <div class="vital-card">
+              <div class="vl">PA Systolique</div>
+              <input type="number" id="pas" placeholder="120" min="0" max="300" oninput="updateVitalColor('pas',this.value,90,180,'mmHg')" />
+              <div class="vu" id="pas_u">mmHg</div>
+            </div>
+            <div class="vital-card">
+              <div class="vl">PA Diastolique</div>
+              <input type="number" id="pad" placeholder="80" min="0" max="200" />
+              <div class="vu">mmHg</div>
+            </div>
+            <div class="vital-card">
+              <div class="vl">FC</div>
+              <input type="number" id="fc" placeholder="75" min="0" max="300" />
+              <div class="vu">bpm</div>
+            </div>
+            <div class="vital-card">
+              <div class="vl">FR</div>
+              <input type="number" id="fr" placeholder="16" min="0" max="60" />
+              <div class="vu">cycles/min</div>
+            </div>
+            <div class="vital-card">
+              <div class="vl">SpO2</div>
+              <input type="number" id="spo2" placeholder="98" min="0" max="100" />
+              <div class="vu">%</div>
+            </div>
+            <div class="vital-card">
+              <div class="vl">Glycémie</div>
+              <input type="number" id="glycemie" placeholder="1.2" step="0.1" min="0" max="30" />
+              <div class="vu">g/L</div>
+            </div>
+            <div class="vital-card">
+              <div class="vl">Température</div>
+              <input type="number" id="temp" placeholder="37.0" step="0.1" min="30" max="44" />
+              <div class="vu">°C</div>
+            </div>
+            <div class="vital-card">
+              <div class="vl">Douleur EVA</div>
+              <input type="number" id="eva" placeholder="5" min="0" max="10" />
+              <div class="vu">/ 10</div>
+            </div>
+          </div>
+
+          <hr class="sep" />
+
+          <div class="row">
+            <div class="field">
+              <label>O2 administré</label>
+              <div class="btn-group" id="o2">
+                <button class="btn-toggle" onclick="select1('o2','Non','na',this)">Non</button>
+                <button class="btn-toggle" onclick="select1('o2','Lunettes nasales','ok',this)">Lunettes nasales</button>
+                <button class="btn-toggle" onclick="select1('o2','Masque simple','ok',this)">Masque simple</button>
+                <button class="btn-toggle" onclick="select1('o2','MHC','ok',this)">MHC</button>
+                <button class="btn-toggle" onclick="select1('o2','Ballon-masque','warning',this)">Ballon-masque</button>
+              </div>
+            </div>
+            <div class="field field-sm">
+              <label>Débit (L/min)</label>
+              <input type="number" id="o2_debit" placeholder="6" min="0" max="15" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: GLASGOW -->
+    <div class="page" id="tab-glasgow">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">GCS</div>
+          <span class="section-title">Score de Glasgow</span>
+        </div>
+        <div class="section-body">
+          <div class="score-display">
+            <div>
+              <div class="score-num" id="gcs_total" style="color:var(--green)">15</div>
+              <div class="score-label">Score total</div>
+            </div>
+            <div style="text-align:center">
+              <div class="score-detail" id="gcs_detail">Y:4 / V:5 / M:6</div>
+              <div class="score-label">Composantes</div>
+            </div>
+            <div id="gcs_severity_badge"></div>
+          </div>
+
+          <div class="glasgow-row">
+            <label>Ouverture yeux (Y) — max 4</label>
+            <input type="range" id="gcs_y" min="1" max="4" value="4" oninput="updateGCS()"/>
+            <span id="gcs_y_v">4</span>
+          </div>
+          <div style="padding: 0 0 8px 190px; font-size: 11px; color: var(--text3);" id="gcs_y_label">Spontanée</div>
+
+          <div class="glasgow-row">
+            <label>Réponse verbale (V) — max 5</label>
+            <input type="range" id="gcs_v" min="1" max="5" value="5" oninput="updateGCS()"/>
+            <span id="gcs_v_v">5</span>
+          </div>
+          <div style="padding: 0 0 8px 190px; font-size: 11px; color: var(--text3);" id="gcs_v_label">Orientée</div>
+
+          <div class="glasgow-row">
+            <label>Réponse motrice (M) — max 6</label>
+            <input type="range" id="gcs_m" min="1" max="6" value="6" oninput="updateGCS()"/>
+            <span id="gcs_m_v">6</span>
+          </div>
+          <div style="padding: 0 0 0 190px; font-size: 11px; color: var(--text3);" id="gcs_m_label">Obéit aux ordres</div>
+
+          <hr class="sep" />
+          <div class="grid2">
+            <div>
+              <p style="font-size:12px; color:var(--text2); margin-bottom:6px; font-weight:600; letter-spacing:1px;">OUVERTURE DES YEUX</p>
+              <p style="font-size:12px; color:var(--text3); line-height:1.9;">4 — Spontanée<br>3 — À la voix<br>2 — À la douleur<br>1 — Absente</p>
+            </div>
+            <div>
+              <p style="font-size:12px; color:var(--text2); margin-bottom:6px; font-weight:600; letter-spacing:1px;">RÉPONSE VERBALE</p>
+              <p style="font-size:12px; color:var(--text3); line-height:1.9;">5 — Orientée<br>4 — Confuse<br>3 — Mots inappropriés<br>2 — Sons incompréhensibles<br>1 — Absente</p>
+            </div>
+            <div>
+              <p style="font-size:12px; color:var(--text2); margin-bottom:6px; font-weight:600; letter-spacing:1px;">RÉPONSE MOTRICE</p>
+              <p style="font-size:12px; color:var(--text3); line-height:1.9;">6 — Obéit aux ordres<br>5 — Localise la douleur<br>4 — Évitement<br>3 — Flexion stéréotypée<br>2 — Extension stéréotypée<br>1 — Absente</p>
+            </div>
+            <div>
+              <p style="font-size:12px; color:var(--text2); margin-bottom:6px; font-weight:600; letter-spacing:1px;">INTERPRÉTATION</p>
+              <p style="font-size:12px; color:var(--text3); line-height:1.9;"><span style="color:var(--green)">15</span> — Normal<br><span style="color:var(--yellow)">13-14</span> — Léger<br><span style="color:var(--orange)">9-12</span> — Modéré<br><span style="color:var(--rouge-light)">3-8</span> — Grave · intubation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: GESTES -->
+    <div class="page" id="tab-geste">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">G</div>
+          <span class="section-title">Gestes de secours effectués</span>
+        </div>
+        <div class="section-body">
+          <div class="row">
+            <div class="field">
+              <label>Gestes pratiqués</label>
+              <div class="checkbox-group" id="gestes_cb">
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">MCE en cours</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">DSA posé</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Choc délivré (DSA)</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Oxygénothérapie</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">PLS</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Ventilation assistée</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Libération VAS</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Canule de Guedel</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Garrot posé</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Pansement compressif</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Collier cervical</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Matelas coquille</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Plan dur</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Immobilisation membre</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Pansement 3 côtés</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Position déclive</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Position demi-assise</label>
+                <label class="cb-item" onclick="toggleCb(this)"><input type="checkbox">Réchauffage</label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field field-sm">
+              <label>Heure garrot (si posé)</label>
+              <input type="time" id="heure_garrot" />
+            </div>
+            <div class="field">
+              <label>Médicaments administrés (SMUR/med)</label>
+              <input type="text" id="medocs" placeholder="Adrénaline 1mg IVD, Amiodarone 300mg..." />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Orientation / Destination</label>
+              <select id="destination">
+                <option value="">Sélectionner...</option>
+                <option>Lariboisière</option>
+                <option>Hôtel-Dieu</option>
+                <option>Pitié-Salpêtrière</option>
+                <option>Beaujon</option>
+                <option>Bichat</option>
+                <option>Georges Pompidou (HEGP)</option>
+                <option>Saint-Louis</option>
+                <option>Salpêtrière (Trauma)</option>
+                <option>Non transporté — Refus</option>
+                <option>Non transporté — Décès</option>
+                <option>Autre hôpital</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Médecin régulateur</label>
+              <input type="text" id="regulateur" placeholder="Dr Dupont / SAMU 75" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Remarques / Cinétique</label>
+              <textarea id="remarques" placeholder="Mécanisme lésionnel, cinétique, contexte environnemental..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: COMPTE RENDU -->
+    <div class="page" id="tab-compte-rendu">
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">CR</div>
+          <span class="section-title">Compte-rendu de bilan</span>
+        </div>
+        <div class="section-body">
+          <div id="alert_complet" class="alert alert-red">⚠ Certains champs obligatoires sont vides. Vérifiez l'identification et le bilan primaire.</div>
+          <div id="alert_ok" class="alert alert-green">✓ Bilan complet — prêt à transmettre au SAMU.</div>
+          <div class="bilan-output" id="bilan_output">Cliquez sur "Générer le bilan" pour produire le compte-rendu...</div>
+          <div class="action-bar">
+            <button class="btn-action btn-primary" onclick="genererBilan()">⟳ Générer le bilan</button>
+            <button class="btn-action btn-green" onclick="copierBilan()">⎘ Copier</button>
+            <button class="btn-action btn-secondary" onclick="resetForm()">✕ Nouveau bilan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const store = {};
+
+  const clockEl = document.getElementById('clock');
+  function updateClock() {
+    const now = new Date();
+    clockEl.textContent = now.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  const now = new Date();
+  document.getElementById('heure').value = now.toTimeString().slice(0,5);
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function select1(group, value, level, btn) {
+    store[group] = { value, level };
+    btn.closest('.btn-group').querySelectorAll('.btn-toggle').forEach(b => {
+      b.classList.remove('sel-ok','sel-warning','sel-danger','sel-na');
+    });
+    btn.classList.add('sel-' + level);
+  }
+
+  function toggleCb(label) {
+    label.classList.toggle('checked');
+  }
+
+  const yLabels = ['','Absente','À la douleur','À la voix','Spontanée'];
+  const vLabels = ['','Absente','Sons incompréhensibles','Mots inappropriés','Confuse','Orientée'];
+  const mLabels = ['','Absente','Extension stéréotypée','Flexion stéréotypée','Évitement','Localise','Obéit aux ordres'];
+
+  function updateGCS() {
+    const y = parseInt(document.getElementById('gcs_y').value);
+    const v = parseInt(document.getElementById('gcs_v').value);
+    const m = parseInt(document.getElementById('gcs_m').value);
+    const total = y + v + m;
+    document.getElementById('gcs_y_v').textContent = y;
+    document.getElementById('gcs_v_v').textContent = v;
+    document.getElementById('gcs_m_v').textContent = m;
+    document.getElementById('gcs_y_label').textContent = yLabels[y];
+    document.getElementById('gcs_v_label').textContent = vLabels[v];
+    document.getElementById('gcs_m_label').textContent = mLabels[m];
+    document.getElementById('gcs_detail').textContent = 'Y:' + y + ' / V:' + v + ' / M:' + m;
+    const el = document.getElementById('gcs_total');
+    el.textContent = total;
+    let color, sev, badge;
+    if (total === 15) { color = 'var(--green)'; sev = 'Normal'; badge = 'tag-green'; }
+    else if (total >= 13) { color = 'var(--yellow)'; sev = 'Traumatisme léger'; badge = 'tag-green'; }
+    else if (total >= 9) { color = 'var(--orange)'; sev = 'Traumatisme modéré'; badge = 'tag-orange'; }
+    else { color = 'var(--rouge-light)'; sev = 'GRAVE — Intubation à envisager'; badge = 'tag-red'; }
+    el.style.color = color;
+    document.getElementById('gcs_severity_badge').innerHTML = '<span class="tag ' + badge + '">' + sev + '</span>';
+    store.gcs = { total, y, v, m, sev };
+  }
+  updateGCS();
+
+  function getChecked(groupId) {
+    return Array.from(document.querySelectorAll('#' + groupId + ' .cb-item.checked')).map(e => e.textContent.trim());
+  }
+
+  function val(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+  function genererBilan() {
+    const nom = val('nom'); const age = val('age'); const sexe = val('sexe');
+    const heure = val('heure'); const inter = val('num_inter'); const engin = val('engin');
+    const motif = val('motif'); const adresse = val('adresse');
+    const atcd = val('atcd'); const ttt = val('traitements'); const allerg = val('allergies');
+    const pas = val('pas'); const pad = val('pad'); const fc = val('fc'); const fr = val('fr');
+    const spo2 = val('spo2'); const glyc = val('glycemie'); const temp = val('temp'); const eva = val('eva');
+    const o2 = store['o2']?.value || ''; const o2d = val('o2_debit');
+    const lesionDesc = val('lesion_desc');
+    const dest = val('destination'); const reg = val('regulateur');
+    const medocs = val('medocs'); const remarques = val('remarques');
+    const lesions = getChecked('lesions');
+    const gestes = getChecked('gestes_cb');
+    const heure_garrot = val('heure_garrot');
+    const gcs = store.gcs || { total: '?', y: '?', v: '?', m: '?', sev: 'Non évalué' };
+    const avpu = store['avpu']?.value || 'Non évalué';
+    const vPres = store['venti_pres']?.value || ''; const vQual = store['venti_qual']?.value || ''; const vTrav = store['venti_trav']?.value || '';
+    const pouls = store['pouls']?.value || ''; const peau = store['peau']?.value || '';
+    const hemor = store['hemor']?.value || ''; const fast = store['fast']?.value || ''; const pupilles = store['pupilles']?.value || '';
+
+    let out = '';
+    out += '════════════════════════════════════\n';
+    out += '  BILAN PRIMAIRE SP · BSPP\n';
+    out += '════════════════════════════════════\n\n';
+    out += '▌ IDENTIFICATION\n';
+    out += '  Intervention  : ' + (inter || 'N/A') + '\n';
+    out += '  Engin         : ' + (engin || 'N/A') + '\n';
+    out += '  Heure bilan   : ' + (heure || 'N/A') + '\n';
+    out += '  Victime       : ' + (nom || 'Inconnu') + ', ' + (age ? age + ' ans' : '? ans') + (sexe ? ', ' + sexe : '') + '\n';
+    out += '  Motif         : ' + (motif || 'Non précisé') + '\n';
+    out += '  Adresse       : ' + (adresse || 'N/A') + '\n';
+    if (atcd) out += '  ATCD          : ' + atcd + '\n';
+    if (ttt) out += '  Traitements   : ' + ttt + '\n';
+    if (allerg) out += '  Allergies     : ' + allerg + '\n';
+    out += '\n▌ BILAN PRIMAIRE (ABCDE)\n';
+    out += '  [A] Conscience  : ' + avpu + '\n';
+    out += '       GCS        : ' + gcs.total + '/15 (Y:' + gcs.y + ' V:' + gcs.v + ' M:' + gcs.m + ') — ' + gcs.sev + '\n';
+    if (pupilles) out += '       Pupilles   : ' + pupilles + '\n';
+    if (fast) out += '       FAST        : ' + fast + '\n';
+    out += '  [B] Ventilation : ' + [vPres, vQual, vTrav].filter(Boolean).join(' · ') + '\n';
+    out += '  [C] Circulation : Pouls — ' + (pouls || 'N/A') + '\n';
+    out += '       Peau        : ' + (peau || 'N/A') + '\n';
+    out += '       Hémorragie  : ' + (hemor || 'N/A') + '\n';
+    if (lesions.length > 0 || lesionDesc) {
+      out += '  [E] Lésions     : ' + (lesions.join(', ') || '') + '\n';
+      if (lesionDesc) out += '       Détails     : ' + lesionDesc + '\n';
+    }
+    out += '\n▌ CONSTANTES\n';
+    if (pas || pad) out += '  PA            : ' + (pas || '?') + '/' + (pad || '?') + ' mmHg\n';
+    if (fc) out += '  FC            : ' + fc + ' bpm\n';
+    if (fr) out += '  FR            : ' + fr + ' cycles/min\n';
+    if (spo2) out += '  SpO2          : ' + spo2 + '%\n';
+    if (glyc) out += '  Glycémie      : ' + glyc + ' g/L\n';
+    if (temp) out += '  Température   : ' + temp + ' °C\n';
+    if (eva) out += '  Douleur EVA   : ' + eva + '/10\n';
+    if (o2) out += '  O2            : ' + o2 + (o2d ? ' — ' + o2d + ' L/min' : '') + '\n';
+    if (gestes.length > 0) {
+      out += '\n▌ GESTES EFFECTUÉS\n';
+      gestes.forEach(g => { out += '  ✓ ' + g + '\n'; });
+      if (heure_garrot && gestes.includes('Garrot posé')) out += '  Heure garrot  : ' + heure_garrot + '\n';
+    }
+    if (medocs) out += '  Médicaments   : ' + medocs + '\n';
+    if (remarques) {
+      out += '\n▌ REMARQUES / CINÉTIQUE\n';
+      out += '  ' + remarques + '\n';
+    }
+    out += '\n▌ DESTINATION\n';
+    out += '  Hôpital       : ' + (dest || 'Non défini') + '\n';
+    if (reg) out += '  Médecin rég.  : ' + reg + '\n';
+    out += '\n════════════════════════════════════\n';
+    out += '  Bilan transmis au SAMU · ' + heure + '\n';
+    out += '════════════════════════════════════';
+
+    document.getElementById('bilan_output').textContent = out;
+    const complet = nom && age && motif && avpu !== 'Non évalué' && vPres && pouls;
+    document.getElementById('alert_complet').classList.toggle('show', !complet);
+    document.getElementById('alert_ok').classList.toggle('show', !!complet);
+  }
+
+  function copierBilan() {
+    const text = document.getElementById('bilan_output').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target;
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copié !';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      });
+    }
+  }
+
+  function resetForm() {
+    if (!confirm('Réinitialiser tout le bilan ?')) return;
+    document.querySelectorAll('input:not([type=range]), select, textarea').forEach(el => {
+      if (el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    document.querySelectorAll('.btn-toggle').forEach(b => b.classList.remove('sel-ok','sel-warning','sel-danger','sel-na'));
+    document.querySelectorAll('.cb-item').forEach(b => b.classList.remove('checked'));
+    Object.keys(store).forEach(k => delete store[k]);
+    document.getElementById('gcs_y').value = 4;
+    document.getElementById('gcs_v').value = 5;
+    document.getElementById('gcs_m').value = 6;
+    updateGCS();
+    document.getElementById('bilan_output').textContent = 'Cliquez sur "Générer le bilan" pour produire le compte-rendu...';
+    document.getElementById('alert_complet').classList.remove('show');
+    document.getElementById('alert_ok').classList.remove('show');
+    const now2 = new Date();
+    document.getElementById('heure').value = now2.toTimeString().slice(0,5);
+  }
+</script>
